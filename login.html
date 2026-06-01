@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Pantheon - Gateway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="style.css?v=2" rel="stylesheet" />
+  </head>
+  <body class="theme-light auth-page">
+    <div class="floating-orb orb-left" aria-hidden="true"></div>
+    <div class="floating-orb orb-right" aria-hidden="true"></div>
+
+    <div class="auth-shell">
+      <div class="auth-header">
+        <div class="brand-mark auth-brand">Ω</div>
+        <h1 class="brand-title">AI Pantheon</h1>
+        <p class="brand-subtitle">Identify yourself to enter the grand hall.</p>
+      </div>
+
+      <div class="auth-box panel">
+        <!-- Toggle Tabs -->
+        <div class="auth-tabs">
+          <button id="google-login">Sign in with Google</button>
+          <button type="button" class="auth-tab active" id="tabLogin">Sign In</button>
+          <button type="button" class="auth-tab" id="tabSignup">Create Identity</button>
+        </div>
+
+        <form id="authForm" autocomplete="off">
+          <div class="field-group" id="nameGroup" style="display: none;">
+            <label class="field-label" for="authName">Full Name</label>
+            <input type="text" id="authName" class="select-field text-input" placeholder="Your chosen name" />
+          </div>
+
+          <div class="field-group mt-3">
+            <label class="field-label" for="authUsername">Username</label>
+            <input type="text" id="authUsername" class="select-field text-input" placeholder="Enter your username" required />
+          </div>
+
+          <div class="field-group mt-3">
+            <label class="field-label" for="authPassword">Passphrase</label>
+            <input type="password" id="authPassword" class="select-field text-input" placeholder="Enter your secret passphrase" required />
+          </div>
+
+          <div class="auth-error" id="authError"></div>
+
+          <button type="submit" class="primary-button auth-submit-btn mt-4">Enter Pantheon</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Firebase and Auth scripts -->
+     <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBVhTHUcXxOXvQh6gDSCOgce1CemFxoK3o",
+    authDomain: "ai-pantheon-54288.firebaseapp.com",
+    projectId: "ai-pantheon-54288",
+    storageBucket: "ai-pantheon-54288.firebasestorage.app",
+    messagingSenderId: "210925753759",
+    appId: "1:210925753759:web:6715a91c7dfc00078ed9aa",
+    measurementId: "G-NB67VR6QSE"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+    <script type="module" src="login.js?v=2"></script>
+  </body>
+</html>

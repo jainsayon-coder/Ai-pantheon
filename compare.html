@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Pantheon - Divine Duel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body class="theme-light">
+    <div class="floating-orb orb-left" aria-hidden="true"></div>
+    <div class="floating-orb orb-right" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-block">
+          <div class="brand-mark">Ω</div>
+          <div>
+            <h1 class="brand-title">AI Pantheon</h1>
+            <p class="brand-subtitle">Forty divine intelligences. One royal hall.</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <nav style="display: flex; gap: 8px; margin-right: 12px; align-items: center;">
+            <a href="index.html" class="ghost-button" style="text-decoration: none; padding: 8px 14px; font-size: 0.8rem;">Gallery</a>
+            <a href="compare.html" class="primary-button" style="text-decoration: none; padding: 8px 14px; font-size: 0.8rem;">Divine Duel</a>
+          </nav>
+
+          <div id="userGreeting" style="font-size: 0.85rem; font-weight: 600; display: none;"></div>
+          <button class="ghost-button" id="logoutBtn" type="button" style="display: none; padding: 6px 12px; font-size: 0.8rem;">Leave Hall</button>
+
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle royal theme">
+            <span class="theme-toggle__icon" aria-hidden="true">🌞</span>
+            <span class="theme-toggle__label">Light Court</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel compare-panel" aria-labelledby="compare-heading" style="margin-top: 0;">
+          <div class="panel-header">
+            <div>
+              <h2 id="compare-heading">Divine Duel</h2>
+              <p class="panel-subtitle">Send a single prompt into two minds and compare their oracles side by side.</p>
+            </div>
+          </div>
+
+          <form id="compareForm" class="compare-form" autocomplete="off">
+            <div class="compare-row">
+              <div class="field-group">
+                <label class="field-label" for="aiOneSelect">AI I</label>
+                <select id="aiOneSelect" class="select-field" required></select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="aiTwoSelect">AI II</label>
+                <select id="aiTwoSelect" class="select-field" required></select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="promptInput">Shared prompt</label>
+              <textarea
+                id="promptInput"
+                class="textarea-field"
+                rows="3"
+                placeholder="Ask a question worthy of the pantheon..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="compare-actions">
+              <button type="submit" class="primary-button">Open parallel oracles</button>
+              <p class="helper-text">
+                Two new windows will open — one for each AI — with your prompt passed along where supported.
+              </p>
+            </div>
+          </form>
+
+          <div class="compare-history" id="compareHistory" aria-hidden="true" style="display: none;">
+            <p class="history-label">Recent Inquiries:</p>
+            <div class="history-list" id="historyList"></div>
+          </div>
+
+          <div class="compare-preview" aria-hidden="true">
+            <div class="compare-pane">
+              <div class="compare-pane-header">AI I</div>
+              <div class="compare-pane-body skeleton"></div>
+            </div>
+            <div class="compare-pane">
+              <div class="compare-pane-header">AI II</div>
+              <div class="compare-pane-body skeleton"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Designed for exploration, not for API calls.</span>
+        <span class="footer-dot">•</span>
+        <span>Choose your tools wisely among the forty.</span>
+      </footer>
+    </div>
+
+    <!-- SECTION: Scripts -->
+    <script src="script.js?v=2"></script>
+  </body>
+</html>

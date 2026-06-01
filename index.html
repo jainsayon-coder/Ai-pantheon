@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- SECTION: Meta & Title -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Pantheon</title>
+
+    <!-- SECTION: Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- SECTION: Styles -->
+    <link href="style.css?v=2" rel="stylesheet" />
+  </head>
+  <body class="theme-light">
+    <div class="floating-orb orb-left" aria-hidden="true"></div>
+    <div class="floating-orb orb-right" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <!-- SECTION: Header -->
+      <header class="app-header">
+        <div class="brand-block">
+          <div class="brand-mark">Ω</div>
+          <div>
+            <h1 class="brand-title">AI Pantheon</h1>
+            <p class="brand-subtitle">Forty divine intelligences. One royal hall.</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <nav style="display: flex; gap: 8px; margin-right: 12px; align-items: center;">
+            <a href="index.html" class="primary-button" style="text-decoration: none; padding: 8px 14px; font-size: 0.8rem;">Gallery</a>
+            <a href="compare.html" class="ghost-button" style="text-decoration: none; padding: 8px 14px; font-size: 0.8rem;">Divine Duel</a>
+          </nav>
+
+          <div id="userGreeting" style="font-size: 0.85rem; font-weight: 600; display: none;"></div>
+          <button class="ghost-button" id="logoutBtn" type="button" style="display: none; padding: 6px 12px; font-size: 0.8rem;">Leave Hall</button>
+
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle royal theme">
+            <span class="theme-toggle__icon" aria-hidden="true">🌞</span>
+            <span class="theme-toggle__label">Light Court</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- SECTION: Layout split -->
+        <div class="layout-grid">
+          <!-- SECTION: Tools & Filters -->
+          <section class="panel tools-panel" aria-labelledby="tools-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="tools-heading">AI Pantheon Gallery</h2>
+                <p class="panel-subtitle">Explore 40 AI deities, ordered by their domain of mastery.</p>
+              </div>
+              <div class="tools-filters">
+                <label class="field-label" for="categoryFilter">Filter by domain</label>
+                <select id="categoryFilter" class="select-field">
+                  <option value="all">All domains</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tools-grid" id="toolsGrid" aria-live="polite"></div>
+          </section>
+
+          <!-- SECTION: News -->
+          <section class="panel news-panel" aria-labelledby="news-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="news-heading">Daily AI Gazette</h2>
+                <p class="panel-subtitle">Curated headlines from the realm of artificial intelligence.</p>
+              </div>
+              <button id="refreshNews" class="ghost-button" type="button">↻ Refresh scroll</button>
+            </div>
+
+            <div id="newsList" class="news-list" aria-live="polite"></div>
+            <div class="news-footer">News updates live from the AI realm. Click to read the full scrolls.</div>
+          </section>
+        </div>
+      </main>
+
+      <!-- SECTION: Footer -->
+      <footer class="app-footer">
+        <span>Designed for exploration, not for API calls.</span>
+        <span class="footer-dot">•</span>
+        <span>Choose your tools wisely among the forty.</span>
+      </footer>
+    </div>
+
+    <!-- SECTION: Scripts -->
+    <script src="script.js?v=2"></script>
+  </body>
+</html>
